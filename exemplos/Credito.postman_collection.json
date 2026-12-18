@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Rotativo local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lote",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/credit-evaluations/batch",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customers\": [\n    {\n      \"customerId\": \"CLI-001\",\n      \"name\": \"Ana\",\n      \"cpf\": \"00000000001\",\n      \"creditScore\": 800,\n      \"currentInvoiceAmount\": 1200,\n      \"availableLimit\": 900,\n      \"latePayments\": 0,\n      \"spendingHistory\": [\n        800,\n        900,\n        1000\n      ]\n    },\n    {\n      \"customerId\": \"CLI-002\",\n      \"name\": \"Bruno\",\n      \"cpf\": \"00000000002\",\n      \"creditScore\": 599,\n      \"currentInvoiceAmount\": 1200,\n      \"availableLimit\": 900,\n      \"latePayments\": 0,\n      \"spendingHistory\": [\n        800,\n        900,\n        1000\n      ]\n    }\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Aprovado",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/credit-evaluations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"cpf\": \"00000000001\",\n  \"creditScore\": 800,\n  \"currentInvoiceAmount\": 1200,\n  \"availableLimit\": 900,\n  \"latePayments\": 0,\n  \"spendingHistory\": [\n    800,\n    900,\n    1000\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Reprovado",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/credit-evaluations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bruno\",\n  \"cpf\": \"00000000002\",\n  \"creditScore\": 599,\n  \"currentInvoiceAmount\": 1200,\n  \"availableLimit\": 900,\n  \"latePayments\": 0,\n  \"spendingHistory\": [\n    800,\n    900,\n    1000\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Invalido",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/credit-evaluations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"cpf\": \"00000000001\",\n  \"creditScore\": 1001,\n  \"currentInvoiceAmount\": 1200,\n  \"availableLimit\": 900,\n  \"latePayments\": 0,\n  \"spendingHistory\": [\n    800,\n    900,\n    1000\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "JSON incompleto",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/credit-evaluations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

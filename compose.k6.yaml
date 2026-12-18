@@ -1,0 +1,22 @@
+services:
+  k6:
+    image: grafana/k6:1.0.0
+    network_mode: "service:credito"
+    volumes:
+      - ./desempenho/carga.js:/scripts/desempenho/carga.js:ro
+      - ./exemplos/Aprovado.json:/scripts/exemplos/Aprovado.json:ro
+      - ./exemplos/Reprovado.json:/scripts/exemplos/Reprovado.json:ro
+    environment:
+      TOKEN_FILE: /tmp/individual.txt
+      BASE_URL: http://127.0.0.1:8080
+      K6_NO_USAGE_REPORT: "true"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        cat > /tmp/individual.txt
+        test -s /tmp/individual.txt
+        echo "Aquecimento de 30 segundos"
+        k6 run -q --no-thresholds -e RATE=3000 -e DURATION=30s /scripts/desempenho/carga.js
+        echo "Teste nominal de 60 segundos"
+        exec k6 run -q -e RATE=10000 -e DURATION=60s /scripts/desempenho/carga.js

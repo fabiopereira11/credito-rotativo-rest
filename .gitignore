@@ -1,0 +1,12 @@
+target/
+http-client.private.env.json
+individual.txt
+completo.txt
+metricas.txt
+.idea/
+*.iml
+.env
+*.log
+*.pem
+resultado-k6.txt
+*.jar

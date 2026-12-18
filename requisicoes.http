@@ -1,0 +1,122 @@
+### Aprovado
+POST http://127.0.0.1:8080/api/v1/credit-evaluations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Ana",
+  "cpf": "00000000001",
+  "creditScore": 800,
+  "currentInvoiceAmount": 1200,
+  "availableLimit": 900,
+  "latePayments": 0,
+  "spendingHistory": [
+    800,
+    900,
+    1000
+  ]
+}
+
+### Reprovado
+POST http://127.0.0.1:8080/api/v1/credit-evaluations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Bruno",
+  "cpf": "00000000002",
+  "creditScore": 599,
+  "currentInvoiceAmount": 1200,
+  "availableLimit": 900,
+  "latePayments": 0,
+  "spendingHistory": [
+    800,
+    900,
+    1000
+  ]
+}
+
+### Lote
+POST http://127.0.0.1:8080/api/v1/credit-evaluations/batch
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customers": [
+    {
+      "customerId": "CLI-001",
+      "name": "Ana",
+      "cpf": "00000000001",
+      "creditScore": 800,
+      "currentInvoiceAmount": 1200,
+      "availableLimit": 900,
+      "latePayments": 0,
+      "spendingHistory": [
+        800,
+        900,
+        1000
+      ]
+    },
+    {
+      "customerId": "CLI-002",
+      "name": "Bruno",
+      "cpf": "00000000002",
+      "creditScore": 599,
+      "currentInvoiceAmount": 1200,
+      "availableLimit": 900,
+      "latePayments": 0,
+      "spendingHistory": [
+        800,
+        900,
+        1000
+      ]
+    }
+  ]
+}
+
+### Invalido
+POST http://127.0.0.1:8080/api/v1/credit-evaluations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "CLI-001",
+  "name": "Ana",
+  "cpf": "00000000001",
+  "creditScore": 1001,
+  "currentInvoiceAmount": 1200,
+  "availableLimit": 900,
+  "latePayments": 0,
+  "spendingHistory": [
+    800,
+    900,
+    1000
+  ]
+}
+
+### Comparar sim-v1 e sim-v2
+POST http://127.0.0.1:8080/api/v1/credit-evaluations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "CLI-002",
+  "name": "Ana",
+  "cpf": "00000000001",
+  "creditScore": 699,
+  "currentInvoiceAmount": 1000,
+  "availableLimit": 900,
+  "latePayments": 1,
+  "spendingHistory": [
+    800,
+    900,
+    1000
+  ]
+}
+
+### Corpo incompleto — resposta 400 INVALID_JSON
+POST http://127.0.0.1:8080/api/v1/credit-evaluations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{

@@ -1,0 +1,13 @@
+{
+  "name": "Ana",
+  "cpf": "00000000001",
+  "creditScore": 1001,
+  "currentInvoiceAmount": 1200,
+  "availableLimit": 900,
+  "latePayments": 0,
+  "spendingHistory": [
+    800,
+    900,
+    1000
+  ]
+}

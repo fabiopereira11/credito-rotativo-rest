@@ -1,0 +1,32 @@
+{
+  "customers": [
+    {
+      "customerId": "CLI-001",
+      "name": "Ana",
+      "cpf": "00000000001",
+      "creditScore": 800,
+      "currentInvoiceAmount": 1200,
+      "availableLimit": 900,
+      "latePayments": 0,
+      "spendingHistory": [
+        800,
+        900,
+        1000
+      ]
+    },
+    {
+      "customerId": "CLI-002",
+      "name": "Bruno",
+      "cpf": "00000000002",
+      "creditScore": 599,
+      "currentInvoiceAmount": 1200,
+      "availableLimit": 900,
+      "latePayments": 0,
+      "spendingHistory": [
+        800,
+        900,
+        1000
+      ]
+    }
+  ]
+}

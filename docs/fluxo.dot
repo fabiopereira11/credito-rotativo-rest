@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="white", pad=.25,ranksep=.32,dpi=150]
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,margin="0.2,0.12",color="#bed1df",fillcolor="#edf5fa",fontcolor="#18374a"]
+edge [fontname="DejaVu Sans",fontsize=9,color="#647b8b",fontcolor="#425968"]
+a[label="Um cliente  ·  POST com JWT e JSON",fillcolor="#18374a",fontcolor=white]
+b[label="CorrelacaoHttp  →  Spring Security\nIdentificador, assinatura e escopo"]
+c[label="AvaliacaoController + AvaliacaoRequest\nValidação e conversão para Perfil"]
+d[label="AvaliarCredito\nSolicita uma decisão para o perfil"]
+e[label="Motor  ·  regras e teto em reais",fillcolor="#00786b",fontcolor=white]
+f[label="MetricasCredito\nMicrometer / Actuator"]
+g[label="ConfiguracaoPoliticas\nsim-v1 ou sim-v2"]
+h[label="401 / 403"]
+i[label="400 · ErrosApi"]
+j[label="HTTP 200\nAprovação ou recusa"]
+a->b->c->d
+b->h;c->i;d->e[label=" avalia",dir=both];d->f[label=" registra"];d->j[label=" retorna"];g->e[style=dashed,label=" configura ao iniciar"]
+{rank=same;b;h}{rank=same;c;i}{rank=same;e;f;j}
+}

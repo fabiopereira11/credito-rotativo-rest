@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!pom.xml
+!src/
+!src/**
+!exemplos/
+!exemplos/*.json
+exemplos/*.postman_collection.json

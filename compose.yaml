@@ -1,0 +1,15 @@
+services:
+  credito:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+      SERVER_ADDRESS: 0.0.0.0
+    ports:
+      - "127.0.0.1:${PORTA:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,5 @@
+carga_minuto,fase,segundos,requisicoes,rps,media_ms,mediana_ms,p95_ms,p99_ms,max_ms,acima_1s,descartadas,erros_http,checks_ok
+10000,aquecimento,30,1486,49.531451,25.03,5,13,850.15,1140,9,14,0,1486
+10000,principal,60,10000,166.66322,2.28,2,3,4,8,0,0,0,10000
+20000,aquecimento,30,1489,49.631349,21.67,5,10,718.95,1020,2,11,0,1489
+20000,principal,60,20000,333.325344,2.23,2,4,6,39,0,0,0,20000
